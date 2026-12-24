@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\CartItem;
+use App\Models\Category;
 use App\Models\FlashDealProduct;
 use App\Models\Product;
 use App\Models\ProductImage;
@@ -13,8 +14,9 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Removes all products and related rows (images, variants, reviews, cart/wishlist lines, flash deal links).
+ * Removes all products, categories and related catalog data.
  * Run: php artisan db:seed --class=ClearProductsSeeder
+ *   or: php artisan products:clear --force
  */
 class ClearProductsSeeder extends Seeder
 {
@@ -44,8 +46,13 @@ class ClearProductsSeeder extends Seeder
         // Order items keep historical product data via their own columns; do not cascade delete orders.
         Product::query()->delete();
 
+        // Full catalog reset for LorentBD import
+        if (Schema::hasTable('categories')) {
+            Category::query()->delete();
+        }
+
         Schema::enableForeignKeyConstraints();
 
-        $this->command?->info('All products and related catalog data removed.');
+        $this->command?->info('All products, categories and related catalog data removed.');
     }
 }
