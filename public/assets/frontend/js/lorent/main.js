@@ -87,7 +87,7 @@
       document.body.appendChild(side);
       side.addEventListener("click", function (e) { if (bagEl && !document.body.hasAttribute("data-cart-page")) { e.preventDefault(); open(bagEl, true); } });
     }
-    side.hidden = !n;
+    side.hidden = false;
     side.innerHTML = '<span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>' + n + (n === 1 ? " Item" : " Items") + "</span><b>" + money(state.subtotal) + "</b>";
     if (!bagEl) return;
     var items = state.items || [];

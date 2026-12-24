@@ -10,6 +10,7 @@ use App\Http\Controllers\Frontend\DetailsController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\LandingPageController;
+use App\Http\Controllers\Frontend\NewsletterController;
 use App\Http\Controllers\Frontend\SearchController;
 use App\Http\Controllers\Frontend\SitemapController;
 use App\Http\Controllers\Frontend\TrackController;
@@ -65,6 +66,7 @@ Route::get('/about', [FrontendController::class, 'AboutUs'])->name('about.show')
 
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
+Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('throttle:5,1')->name('newsletter.store');
 
 Route::get('/faq', [FrontendController::class, 'Faq'])->name('faq.index');
 Route::get('/privacy', [FrontendController::class, 'PrivacyPolicy'])->name('privacy.show');

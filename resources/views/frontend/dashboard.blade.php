@@ -61,7 +61,7 @@
 <link rel="icon" href="{{ $faviconUrl }}">
 <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/fonts.css') }}?v=4">
-<link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/style.css') }}?v=5">
+<link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/style.css') }}?v=6">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/pages.css') }}?v=4">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/checkout.css') }}?v=4">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/app.css') }}?v=4">
@@ -98,6 +98,7 @@ fbq('track', 'PageView');
 @yield('frontend_contents')
 </main>
 
+@include('frontend.layouts.newsletter')
 @include('frontend.layouts.footer')
 @include('frontend.layouts.tabbar')
 @include('frontend.layouts.bag')
@@ -133,7 +134,7 @@ window.LORENT = {
 };
 </script>
 <script src="{{ asset('assets/frontend/js/datalayer.js') }}?v=4" defer></script>
-<script src="{{ asset('assets/frontend/js/lorent/main.js') }}?v=4" defer></script>
+<script src="{{ asset('assets/frontend/js/lorent/main.js') }}?v=5" defer></script>
 <script src="{{ asset('assets/frontend/js/lorent/search.js') }}?v=4" defer></script>
 @stack('scripts')
 @if (trim((string) $setting('custom_footer_script')) !== '')
