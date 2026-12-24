@@ -61,7 +61,7 @@
 <link rel="icon" href="{{ $faviconUrl }}">
 <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/fonts.css') }}?v=4">
-<link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/style.css') }}?v=4">
+<link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/style.css') }}?v=5">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/pages.css') }}?v=4">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/checkout.css') }}?v=4">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/app.css') }}?v=4">

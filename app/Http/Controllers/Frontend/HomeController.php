@@ -36,7 +36,7 @@ class HomeController extends Controller
         $flashDeal = FlashDeal::live()->firstWhere('show_on_home', true);
 
         return view('frontend.index', [
-            'banners' => Banner::active()->get(),
+            'banners' => Banner::active()->get()->unique('slot')->keyBy('slot'),
             'homeCategories' => $homeCategories,
             'flashDeal' => $flashDeal,
             'flashProducts' => $flashDeal?->activeProducts(10) ?? collect(),

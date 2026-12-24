@@ -15,15 +15,11 @@ use Intervention\Image\ImageManager;
 
 class BannerController extends Controller
 {
-    private const WIDTH = 1942;
-
-    private const HEIGHT = 809;
-
     private const DIRECTORY = 'uploads/banners';
 
     public function index(): View
     {
-        $banners = Banner::orderBy('sort_order')->orderBy('id')->get();
+        $banners = Banner::orderBy('slot')->orderBy('sort_order')->orderBy('id')->get();
 
         return view('admin.banners.index', compact('banners'));
     }
@@ -36,7 +32,7 @@ class BannerController extends Controller
     public function store(BannerRequest $request): RedirectResponse
     {
         $data = $request->safe()->except('image');
-        $data['image'] = $this->storeImage($request->file('image'));
+        $data['image'] = $this->storeImage($request->file('image'), $data['slot']);
 
         Banner::create($data);
 
@@ -54,7 +50,11 @@ class BannerController extends Controller
 
         if ($request->hasFile('image')) {
             File::delete(public_path($banner->image));
-            $data['image'] = $this->storeImage($request->file('image'));
+            $data['image'] = $this->storeImage($request->file('image'), $data['slot']);
+        }
+
+        if (! $request->hasFile('image') && $data['slot'] !== $banner->slot) {
+            return back()->withInput()->withErrors(['image' => 'Upload a new image when you move this banner to another slot, the sizes differ.']);
         }
 
         $banner->update($data);
@@ -70,15 +70,17 @@ class BannerController extends Controller
         return to_route('admin.banners.index')->with('success', 'Banner deleted');
     }
 
-    private function storeImage(UploadedFile $file): string
+    private function storeImage(UploadedFile $file, string $slot): string
     {
+        $size = Banner::SLOTS[$slot];
+
         File::ensureDirectoryExists(public_path(self::DIRECTORY));
 
         $path = self::DIRECTORY.'/'.Str::uuid().'.webp';
 
         (new ImageManager(new Driver))
             ->read($file)
-            ->cover(self::WIDTH, self::HEIGHT)
+            ->cover($size['width'], $size['height'])
             ->toWebp(85)
             ->save(public_path($path));
 
