@@ -36,7 +36,7 @@ class AppServiceProvider extends ServiceProvider
 
         User::created(fn (User $user) => AdminNotifier::newCustomer($user));
 
-        View::composer(['frontend.*', 'admin.*'], function ($view) {
+        View::composer(['frontend.*', 'admin.*', 'auth.*'], function ($view) {
             $view->with('setting', fn (string $key, mixed $default = null) => Setting::get($key, $default));
         });
 
@@ -44,7 +44,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('dataLayerPage', DataLayer::page($view->getData()));
         });
 
-        View::composer('frontend.*', function ($view) {
+        View::composer(['frontend.*', 'auth.*'], function ($view) {
             $view->with('menuCategories', Category::menuTree());
             $view->with('navCategories', Category::navTree());
             $view->with('cartSummary', app(CartService::class)->summary());

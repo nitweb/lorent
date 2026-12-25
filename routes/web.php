@@ -30,7 +30,7 @@ Route::get('/clear-cache', function () {
     Artisan::call('event:clear');
 
     return redirect()->route('home');
-})->name('clear-cache');
+})->middleware('auth:admin')->name('clear-cache');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
@@ -104,7 +104,7 @@ Route::middleware('auth')->prefix('account')->as('account.')->group(function () 
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile', fn () => to_route('account.profile'))->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });

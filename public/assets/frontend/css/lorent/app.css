@@ -164,3 +164,8 @@ details>summary{cursor:pointer;font-weight:600;font-size:14px;text-decoration:un
 @media (min-width:1024px){.acct__main .grid-2{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lr-empty[hidden],.grid-2[hidden]{display:none}
 .lr-empty .btn{justify-self:center;margin-inline:auto}
+
+/* Single-column auth card (password reset pages) */
+.auth.auth--single{grid-template-columns:minmax(0,1fr);max-width:480px;margin-block:32px}
+/* Checkout steps must fit 320px phones */
+@media (max-width:400px){.co-steps{gap:6px;padding:10px;font-size:13px}.co-steps li{gap:5px}.co-steps i{width:26px;height:26px}.co-steps li+li::before{width:10px}}

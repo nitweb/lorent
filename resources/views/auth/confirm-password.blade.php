@@ -1,27 +1,23 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+@extends('frontend.dashboard')
+
+@section('frontend_title', 'Confirm password | '.$setting('store_name'))
+@section('page', 'login')
+
+@section('frontend_contents')
+    <div class="w">
+        <div class="box auth auth--single">
+            <form method="post" action="{{ route('password.confirm') }}">
+                @csrf
+                <h1>Confirm your password</h1>
+                <p>Please enter your password to continue.</p>
+                @if (session('status'))<p class="lr-flash is-ok" role="status">{{ session('status') }}</p>@endif
+                <div class="field">
+                    <label for="c-pw">Password <em>*</em></label>
+                    <input id="c-pw" name="password" type="password" required autocomplete="current-password">
+                    @error('password')<small class="field__err">{{ $message }}</small>@enderror
+                </div>
+                <button class="btn" type="submit">Confirm</button>
+            </form>
+        </div>
     </div>
-
-    <form method="POST" action="{{ route('password.confirm') }}">
-        @csrf
-
-        <!-- Password -->
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@endsection

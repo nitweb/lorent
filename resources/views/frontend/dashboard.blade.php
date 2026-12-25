@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 @php
-    $siteTitle = trim($__env->yieldContent('frontend_title')) ?: $setting('meta_title');
-    $siteDescription = trim($__env->yieldContent('frontend_description')) ?: $setting('meta_description');
+    // Sections passed as strings are already escaped, so decode them before {{ }} escapes them again.
+    $section = fn (string $name): string => html_entity_decode(trim($__env->yieldContent($name)), ENT_QUOTES | ENT_HTML5);
+    $siteTitle = $section('frontend_title') ?: $setting('meta_title');
+    $siteDescription = $section('frontend_description') ?: $setting('meta_description');
     $siteBase = rtrim($setting('canonical_domain') ?: url('/'), '/');
-    $canonicalUrl = $siteBase.request()->getPathInfo();
+    $pageNumber = (int) request()->query('page', 1);
+    $canonicalUrl = $siteBase.request()->getPathInfo().($pageNumber > 1 ? '?page='.$pageNumber : '');
+    // Private, personal and search-result pages stay out of search engines, as does any error page.
+    $noIndex = isset($exception) || request()->routeIs('account.*', 'cart.*', 'checkout.*', 'login', 'register', 'password.*', 'verification.*', 'search', 'track.*');
     $storeName = $setting('store_name');
     $logoUrl = $setting('logo_header') ? asset($setting('logo_header')) : asset('assets/frontend/images/lorent/logo.png');
     $faviconUrl = $setting('favicon') ? asset($setting('favicon')) : asset('assets/frontend/images/lorent/favicon.png');
@@ -39,7 +44,7 @@
 <title>{{ $siteTitle }}</title>
 <meta name="description" content="{{ $siteDescription }}">
 <link rel="canonical" href="{{ $canonicalUrl }}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{{ $noIndex ? 'noindex,follow' : 'index,follow,max-image-preview:large' }}">
 <meta property="og:site_name" content="{{ $storeName }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_BD">
@@ -64,7 +69,7 @@
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/style.css') }}?v=8">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/pages.css') }}?v=4">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/checkout.css') }}?v=7">
-<link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/app.css') }}?v=7">
+<link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/app.css') }}?v=8">
 @stack('styles')
 @if ($setting('ga_id'))
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ $setting('ga_id') }}"></script>

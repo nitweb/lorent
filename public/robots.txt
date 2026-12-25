@@ -1,4 +1,7 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
 
-Sitemap: https://ponnofly.com/sitemap.xml
+Sitemap: https://lorentbd.com/sitemap.xml

@@ -198,3 +198,6 @@ main>div:first-child h1.font-display::before{content:"";position:absolute;left:0
 .toast{border-left-color:rgb(var(--color-accent))}
 .toast .ic{color:rgb(var(--color-accent))}
 .to-amber-300{--tw-gradient-to:rgb(var(--color-accent-dark)) var(--tw-gradient-to-position)!important}
+
+/* Phones: let grid children shrink so cards and tables never push the page sideways */
+@media (max-width:1279px){main .grid>*,main .card{min-width:0}main .card-h{flex-wrap:wrap}main .card-b,main .card{max-width:100%}main table.tbl{min-width:560px}main .card:has(>.tbl){overflow-x:auto}}

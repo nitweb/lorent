@@ -12,7 +12,7 @@
     @include('admin.dashboard.layouts.favicon')
 
     <link rel="stylesheet" href="{{ asset('assets/admin/css/tailwind.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('assets/admin/css/inline.css') }}">
     @include('admin.dashboard.layouts.theme')
 
