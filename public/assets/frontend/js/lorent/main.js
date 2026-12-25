@@ -337,6 +337,7 @@
     $$(".block--pdp").forEach(function (b) {
       var r = $("[data-pdp-rail]", b), btns = $$("[data-rail-go]", b);
       if (!r || !btns.length) return;
+      if (r.querySelectorAll(":scope > :not([data-clone])").length < 5) { btns[0].parentNode.hidden = true; return; }
       btns.forEach(function (x) { x.addEventListener("click", function () { r.step && r.step(parseInt(x.getAttribute("data-rail-go"), 10)); }); });
     });
     $$("[data-share]").forEach(function (a) { a.href = a.getAttribute("data-share").replace(/\{url\}/g, encodeURIComponent(location.href)); });
@@ -347,6 +348,8 @@
 (function(){
   document.querySelectorAll(".rail-wrap").forEach(function(w){
     var r=w.querySelector("[data-rail]");
+    /* arrows only from 5 items (counted before the loop adds clones) */
+    if(r.children.length<5) w.querySelectorAll(".arrow").forEach(function(b){b.hidden=true;});
     w.querySelector("[data-rail-prev]").addEventListener("click",function(){r.step&&r.step(-1);});
     w.querySelector("[data-rail-next]").addEventListener("click",function(){r.step&&r.step(1);});
   });
@@ -441,15 +444,10 @@ window.LorentLoop = function (el, o) {
 };
 
 Array.prototype.forEach.call(document.querySelectorAll("[data-rail],[data-pdp-rail],.rail--circles"), function (rail) {
-  if (rail.children.length < 2) return;
   var circle = rail.classList.contains("rail--circles");
-  rail.step = window.LorentLoop(rail, { centre: !circle, free: circle }).step;
-});
-
-
-Array.prototype.forEach.call(document.querySelectorAll("[data-rail],[data-pdp-rail],.rail--circles"), function (rail) {
-  if (rail.children.length < 2) return;
-  var circle = rail.classList.contains("rail--circles");
+  /* 2-4 items slide only on phones; on wider screens they all fit, so no loop and no duplicates */
+  var min = !circle && window.matchMedia("(max-width:767px)").matches ? 2 : 5;
+  if (rail.children.length < min) return;
   rail.step = window.LorentLoop(rail, { centre: !circle, free: circle }).step;
 });
 

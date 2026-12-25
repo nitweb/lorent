@@ -635,3 +635,6 @@ nav.f-col a:hover{color:var(--gold);padding-left:6px}
 
 /* the bottom tab bar already has the bag on small screens */
 @media (max-width:1023px){.float-bag{display:none}}
+
+/* 16. arrows hidden when there are fewer than 5 items */
+.arrow[hidden],.block__nav[hidden]{display:none}
