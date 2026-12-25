@@ -12,7 +12,7 @@
     @include('admin.dashboard.layouts.favicon')
 
     <link rel="stylesheet" href="{{ asset('assets/admin/css/tailwind.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('assets/admin/css/inline.css') }}">
     @include('admin.dashboard.layouts.theme')
 
@@ -20,7 +20,7 @@
 
 <body class="min-h-screen auth-bg text-white">
 
-    <script src="{{ asset('assets/admin/js/admin.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/admin.js') }}?v=2"></script>
 
     <div class="min-h-screen flex items-center justify-center p-6 sm:p-12 relative overflow-hidden">
 

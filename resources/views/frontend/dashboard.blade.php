@@ -64,7 +64,7 @@
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/style.css') }}?v=8">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/pages.css') }}?v=4">
 <link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/checkout.css') }}?v=7">
-<link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/app.css') }}?v=4">
+<link rel="stylesheet" href="{{ asset('assets/frontend/css/lorent/app.css') }}?v=7">
 @stack('styles')
 @if ($setting('ga_id'))
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ $setting('ga_id') }}"></script>
@@ -98,7 +98,7 @@ fbq('track', 'PageView');
 @yield('frontend_contents')
 </main>
 
-@include('frontend.layouts.newsletter')
+@includeWhen(request()->routeIs('home'), 'frontend.layouts.newsletter')
 @include('frontend.layouts.footer')
 @include('frontend.layouts.tabbar')
 @include('frontend.layouts.bag')

@@ -170,10 +170,10 @@ class Setting extends Model
             'admin_logo' => '',
             'admin_favicon' => '',
 
-            'color_primary' => '#0B3A8C',
-            'color_accent' => '#F5A800',
-            'color_text' => '#1E293B',
-            'color_background' => '#FAFAF7',
+            'color_primary' => '#10231C',
+            'color_accent' => '#B8925A',
+            'color_text' => '#0D1512',
+            'color_background' => '#F3F4F2',
             'font_heading' => 'Plus Jakarta Sans',
             'font_body' => 'Inter',
         ];

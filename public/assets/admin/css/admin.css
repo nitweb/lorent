@@ -184,3 +184,17 @@ main>div:first-child h1.font-display::before{content:"";position:absolute;left:0
 .stat-ic{background:rgb(var(--color-primary)/.1)!important;color:rgb(var(--color-primary))!important}
 .sidebar .btn-accent{background:rgb(var(--color-primary));color:#fff;box-shadow:0 8px 18px -8px rgb(var(--color-primary)/.7)}
 .sidebar .btn-accent:hover{background:rgb(var(--color-primary-dark))}
+
+/* ---- Lorent: deep green + gold ---- */
+.nav-link.active{background:linear-gradient(90deg,rgb(var(--color-accent)/.26),rgb(var(--color-accent)/.05))}
+.nav-link.active::before{background:rgb(var(--color-accent))}
+.nav-link.active .ic{color:rgb(var(--color-accent))}
+.nav-badge,.sidebar .btn-accent{background:rgb(var(--color-accent));color:#fff}
+.sidebar .btn-accent{box-shadow:0 8px 18px -8px rgb(var(--color-accent)/.7)}
+.sidebar .btn-accent:hover{background:rgb(var(--color-accent-dark))}
+.card-h h3::before,main>div:first-child h1.font-display::before{background:rgb(var(--color-accent))}
+.auth-bg{background:radial-gradient(900px 520px at 12% -8%,rgb(var(--color-accent)/.22),transparent 70%),radial-gradient(700px 420px at 95% 105%,rgb(var(--color-accent)/.14),transparent 70%),linear-gradient(160deg,rgb(var(--color-sidebar)),rgb(var(--color-sidebar-deep)))}
+.auth-card{border-top-color:rgb(var(--color-accent))}
+.toast{border-left-color:rgb(var(--color-accent))}
+.toast .ic{color:rgb(var(--color-accent))}
+.to-amber-300{--tw-gradient-to:rgb(var(--color-accent-dark)) var(--tw-gradient-to-position)!important}

@@ -8,8 +8,8 @@
         $statCards = [
             ['key' => 'revenue', 'label' => 'Total Revenue', 'icon' => 'dollar', 'tone' => 'is-5', 'color' => $setting('color_primary'), 'prefix' => '৳'],
             ['key' => 'orders', 'label' => 'Total Orders', 'icon' => 'cart', 'tone' => 'is-11', 'color' => $setting('color_accent'), 'prefix' => ''],
-            ['key' => 'customers', 'label' => 'Customers', 'icon' => 'users', 'tone' => 'is-9', 'color' => '#0A8F6B', 'prefix' => ''],
-            ['key' => 'products', 'label' => 'Products', 'icon' => 'box', 'tone' => 'is-7', 'color' => '#7C3AED', 'prefix' => ''],
+            ['key' => 'customers', 'label' => 'Customers', 'icon' => 'users', 'tone' => 'is-9', 'color' => '#2F6B55', 'prefix' => ''],
+            ['key' => 'products', 'label' => 'Products', 'icon' => 'box', 'tone' => 'is-7', 'color' => '#7D5F30', 'prefix' => ''],
         ];
         $statusTotal = array_sum(array_column($statuses, 'count'));
         $donut = [];

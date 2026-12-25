@@ -147,3 +147,20 @@ details>summary{cursor:pointer;font-weight:600;font-size:14px;text-decoration:un
   .acct-form .wide,.acct-form--flat.wide{grid-column:1/-1}
   .acct-form--flat{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Customer profile photo */
+.header-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.avatar-field{display:flex;align-items:center;gap:18px}
+.avatar-field__img{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.avatar-field .btn{display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer}
+.avatar-field__input{position:absolute;width:1px;height:1px;opacity:0}
+.avatar-field__input:focus-visible{outline:0}
+.avatar-field div:focus-within .btn{outline:2px solid var(--ink);outline-offset:2px}
+.avatar-field p{margin:6px 0 0;font-size:13px}
+.avatar-field__remove{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;cursor:pointer}
+
+/* Wishlist inside the account layout */
+.acct__main .grid-2{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:0;margin:0}
+@media (min-width:1024px){.acct__main .grid-2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lr-empty[hidden],.grid-2[hidden]{display:none}
+.lr-empty .btn{justify-self:center;margin-inline:auto}

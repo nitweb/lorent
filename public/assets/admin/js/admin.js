@@ -115,7 +115,7 @@
       var x = function (i) { return pl + i * (W - pl - pr) / Math.max(labels.length - 1, 1) }, y = function (v) { return pt + (H - pt - pb) * (1 - v / max) };
       var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart w-full h-auto">'; g += '<defs>';
       colors.forEach(function (c, k) { g += '<linearGradient id="g' + el.id + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c + '" stop-opacity=".28"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></linearGradient>' }); g += '</defs>';
-      for (var i = 0; i <= 4; i++) { var v = max * i / 4, yy = y(v); g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="#e2e8f3" stroke-dasharray="4 5"/><text x="' + (pl - 8) + '" y="' + (yy + 4) + '" text-anchor="end">' + (v >= 1000 ? (v / 1000) + 'k' : v) + '</text>' }
+      for (var i = 0; i <= 4; i++) { var v = max * i / 4, yy = y(v); g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="#dde0dc" stroke-dasharray="4 5"/><text x="' + (pl - 8) + '" y="' + (yy + 4) + '" text-anchor="end">' + (v >= 1000 ? (v / 1000) + 'k' : v) + '</text>' }
       labels.forEach(function (l, i) { if (labels.length < 14 || i % 2 === 0) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + l + '</text>' });
       series.forEach(function (s, k) {
         var d = s.map(function (v, i) { if (!i) return 'M' + x(0) + ' ' + y(v); var px = x(i - 1), py = y(s[i - 1]), cx = (px + x(i)) / 2; return 'C' + cx + ' ' + py + ' ' + cx + ' ' + y(v) + ' ' + x(i) + ' ' + y(v) }).join(' ');
@@ -127,25 +127,25 @@
     function bars(el, labels, vals, color) {
       var W = 520, H = 240, pl = 36, pb = 26, max = Math.max.apply(null, vals) * 1.15, bw = (W - pl) / vals.length;
       var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart w-full h-auto">';
-      for (var i = 0; i <= 3; i++) { var yy = 10 + (H - 10 - pb) * i / 3; g += '<line x1="' + pl + '" x2="' + W + '" y1="' + yy + '" y2="' + yy + '" stroke="#e2e8f3" stroke-dasharray="4 5"/>' }
+      for (var i = 0; i <= 3; i++) { var yy = 10 + (H - 10 - pb) * i / 3; g += '<line x1="' + pl + '" x2="' + W + '" y1="' + yy + '" y2="' + yy + '" stroke="#dde0dc" stroke-dasharray="4 5"/>' }
       vals.forEach(function (v, i) { var h = (H - 10 - pb) * v / max, x = pl + i * bw + bw * .22; g += '<rect x="' + x + '" y="' + (H - pb - h) + '" width="' + bw * .56 + '" height="' + h + '" rx="7" fill="' + color + '"><title>' + labels[i] + ': ' + v + '</title></rect><text x="' + (x + bw * .28) + '" y="' + (H - 8) + '" text-anchor="middle">' + labels[i] + '</text>' });
       el.innerHTML = g + '</svg>';
     }
     function donut(el, items) {
       var tot = items.reduce(function (a, b) { return a + b.v }, 0), R = 70, C = 2 * Math.PI * R, off = 0;
-      var g = '<svg viewBox="0 0 200 200" class="w-44 h-44 -rotate-90"><circle cx="100" cy="100" r="' + R + '" fill="none" stroke="#eef1f8" stroke-width="22"/>';
+      var g = '<svg viewBox="0 0 200 200" class="w-44 h-44 -rotate-90"><circle cx="100" cy="100" r="' + R + '" fill="none" stroke="#eef0ed" stroke-width="22"/>';
       items.forEach(function (it) { var len = C * it.v / tot; g += '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="' + it.c + '" stroke-width="22" stroke-dasharray="' + (len - 3) + ' ' + (C - len + 3) + '" stroke-dashoffset="' + (-off) + '" stroke-linecap="round"><title>' + it.l + ': ' + it.v + '</title></circle>'; off += len });
       el.innerHTML = g + '</svg><div class="absolute inset-0 grid place-items-center text-center"><div><p class="font-display font-extrabold text-2xl">' + tot.toLocaleString('en-US') + '</p><p class="text-xs text-ink/50 font-semibold">' + (el.dataset.center || 'Total') + '</p></div></div>';
     }
     $$('[data-area]').forEach(function (el) {
       var D = JSON.parse(el.dataset.area), cur = Object.keys(D)[0];
-      function draw(k) { var d = D[k]; area(el, d.labels, d.series, d.colors || ['#0B3A8C', '#F5A800']) }
+      function draw(k) { var d = D[k]; area(el, d.labels, d.series, d.colors || ['#10231C', '#B8925A']) }
       draw(cur);
       var sw = document.querySelector(el.dataset.switch); if (sw) $$('[data-range]', sw).forEach(function (p) { p.onclick = function () { $$('[data-range]', sw).forEach(function (x) { x.classList.toggle('active', x === p) }); draw(p.dataset.range) } });
     });
-    $$('[data-bars]').forEach(function (el) { var d = JSON.parse(el.dataset.bars); bars(el, d.labels, d.values, d.color || '#0B3A8C') });
+    $$('[data-bars]').forEach(function (el) { var d = JSON.parse(el.dataset.bars); bars(el, d.labels, d.values, d.color || '#10231C') });
     $$('[data-donut]').forEach(function (el) { donut(el, JSON.parse(el.dataset.donut)) });
-    $$('[data-spark]').forEach(function (el) { var v = JSON.parse(el.dataset.spark), c = el.dataset.color || '#0B3A8C', W = 110, H = 36, mx = Math.max.apply(null, v), mn = Math.min.apply(null, v); var pts = v.map(function (a, i) { return [i * W / (v.length - 1), H - 4 - (H - 8) * (a - mn) / ((mx - mn) || 1)] }); el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="spark w-full h-9"><path class="line" stroke="' + c + '" d="M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1) }).join(' L') + '"/></svg>' });
+    $$('[data-spark]').forEach(function (el) { var v = JSON.parse(el.dataset.spark), c = el.dataset.color || '#10231C', W = 110, H = 36, mx = Math.max.apply(null, v), mn = Math.min.apply(null, v); var pts = v.map(function (a, i) { return [i * W / (v.length - 1), H - 4 - (H - 8) * (a - mn) / ((mx - mn) || 1)] }); el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="spark w-full h-9"><path class="line" stroke="' + c + '" d="M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1) }).join(' L') + '"/></svg>' });
     /* image fallback (missing storefront images -> dummy) */
     var NOIMG = '/assets/admin/img/no-image.svg';
     function fix(i) { if (i.getAttribute('src') !== NOIMG && !i.dataset.fb) { i.dataset.fb = 1; i.src = NOIMG } }

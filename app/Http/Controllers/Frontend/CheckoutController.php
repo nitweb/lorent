@@ -23,12 +23,16 @@ class CheckoutController extends Controller
         }
 
         $user = auth()->user();
-        $addresses = $user ? $user->addresses()->get() : collect();
+        // Default address comes first (see User::addresses()).
+        $prefill = $user?->addresses()->first();
+
+        if ($prefill?->district) {
+            $this->cart->setZone(CheckoutService::zoneOf($prefill->district));
+        }
 
         return view('frontend.pages.checkout', [
             'user' => $user,
-            'addresses' => $addresses,
-            'prefill' => $addresses->first(),
+            'prefill' => $prefill,
         ]);
     }
 

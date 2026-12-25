@@ -43,7 +43,7 @@
     </nav>
     <div class="header__r">
         <button class="icon-btn" type="button" data-open-search aria-label="Search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
-        <a class="icon-btn" href="{{ auth()->check() ? route('account.index') : route('login') }}" aria-label="My account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+        <a class="icon-btn" href="{{ auth()->check() ? route('account.index') : route('login') }}" aria-label="My account">@auth<img class="header-avatar" src="{{ auth()->user()->avatarUrl() }}" alt="" width="30" height="30">@else<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>@endauth</a>
         <a class="icon-btn desk-only" href="{{ route('account.wishlist') }}" aria-label="Wishlist"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a>
         <a class="icon-btn desk-only" href="{{ route('cart.index') }}" aria-label="Shopping bag" data-desk-bag><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" data-bag-count hidden>0</span></a>
     </div>

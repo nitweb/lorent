@@ -11,7 +11,7 @@
 
     @include('admin.dashboard.layouts.favicon')
 
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('assets/admin/css/tailwind.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/admin/css/inline.css') }}">
     @include('admin.dashboard.layouts.theme')
@@ -84,7 +84,7 @@
             }).showToast();
         };
     </script>
-    <script src="{{ asset('assets/admin/js/admin.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/admin.js') }}?v=2"></script>
 
     @if (session('success') || session('error') || $errors->any())
         <script>

@@ -26,16 +26,6 @@
             <div class="co-left">
                 <section class="co-card">
                     <h2 class="co-title">Delivery details</h2>
-                    @if ($addresses->isNotEmpty())
-                        <div class="co-field"><label for="saved">Use a saved address</label>
-                            <select id="saved" data-saved>
-                                <option value="">Enter a new address</option>
-                                @foreach ($addresses as $address)
-                                    <option value="{{ $address->id }}" data-name="{{ $address->name }}" data-phone="{{ $address->phone }}" data-zone="{{ $address->district ? \App\Services\CheckoutService::zoneOf($address->district) : '' }}" data-address="{{ $address->address }}">{{ $address->label ?: ($address->district ?: $address->name) }}: {{ \Illuminate\Support\Str::limit($address->address, 40) }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    @endif
                     <div class="co-fields">
                         <div class="co-field half"><label for="name">Full name <span>*</span></label><input id="name" name="name" value="{{ $field('name', $first?->name ?? $user?->name) }}" autocomplete="name" placeholder="e.g. Rahim Uddin" required></div>
                         <div class="co-field half"><label for="phone">Mobile number <span>*</span></label><input id="phone" name="phone" type="tel" inputmode="numeric" value="{{ $field('phone', $first?->phone ?? $user?->phone) }}" autocomplete="tel" placeholder="01XXXXXXXXX" required></div>
@@ -81,5 +71,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/frontend/js/lorent/checkout.js') }}?v=5" defer></script>
+    <script src="{{ asset('assets/frontend/js/lorent/checkout.js') }}?v=6" defer></script>
 @endpush

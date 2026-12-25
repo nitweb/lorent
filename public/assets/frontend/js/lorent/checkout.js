@@ -70,13 +70,4 @@
     var go = e.target.closest("[data-co-go]");
     if (go && go.classList.contains("is-off")) e.preventDefault();
   });
-
-  /* checkout: saved addresses */
-  if (!onCheckout) return;
-  var saved = $("[data-saved]");
-  if (saved) saved.addEventListener("change", function () {
-    var o = saved.options[saved.selectedIndex]; if (!o || !o.value) return;
-    $("#name").value = o.dataset.name || ""; $("#phone").value = o.dataset.phone || ""; $("#address").value = o.dataset.address || "";
-    if (o.dataset.zone) C.zone(o.dataset.zone);
-  });
 })();

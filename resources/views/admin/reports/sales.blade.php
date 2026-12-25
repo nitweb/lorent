@@ -4,7 +4,7 @@
 
     @php
         $badges = ['pending' => 'b-warn', 'processing' => 'b-info', 'shipped' => 'b-purple', 'out_for_delivery' => 'b-info', 'delivered' => 'b-success', 'cancelled' => 'b-danger', 'returned' => 'b-muted'];
-        $statusColors = ['pending' => '#F5A800', 'processing' => '#2563EB', 'shipped' => '#7C3AED', 'out_for_delivery' => '#0891B2', 'delivered' => '#0A8F6B', 'cancelled' => '#DC2626', 'returned' => '#64748B'];
+        $statusColors = ['pending' => '#B8925A', 'processing' => '#2563EB', 'shipped' => '#7C3AED', 'out_for_delivery' => '#0891B2', 'delivered' => '#0A8F6B', 'cancelled' => '#DC2626', 'returned' => '#64748B'];
         $donut = $statuses->map(fn ($row, $status) => ['l' => $orderStatuses[$status] ?? $status, 'v' => (int) $row->orders, 'c' => $statusColors[$status] ?? '#64748B'])->values();
     @endphp
 

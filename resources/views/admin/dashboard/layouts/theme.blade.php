@@ -25,8 +25,8 @@
         --color-accent-dark: {{ $mix($accent, $black, 0.115) }};
         --color-accent-soft: {{ $mix($accent, $white, 0.87) }};
         --color-ink: {{ implode(' ', $ink) }};
-        --color-sidebar: {{ $mix($ink, $black, 0.12) }};
-        --color-sidebar-deep: {{ $mix($ink, $black, 0.5) }};
+        --color-sidebar: {{ implode(' ', $primary) }};
+        --color-sidebar-deep: {{ $mix($primary, $black, 0.45) }};
         --color-bg: {{ $mix($paper, $ink, 0.03) }};
         --color-line: {{ $mix($white, $ink, 0.1) }};
         --shadow-card: 0 1px 2px rgb({{ $mix($ink, $black, 0.3) }} / .05), 0 10px 28px -14px rgb({{ $mix($ink, $black, 0.3) }} / .16);

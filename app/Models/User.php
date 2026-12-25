@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'phone', 'password'])]
+#[Fillable(['name', 'email', 'phone', 'password', 'avatar'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -51,6 +51,12 @@ class User extends Authenticatable
         $phone = Setting::get('phone');
 
         return 'Your account is not allowed to place orders right now.'.($phone ? " Please contact us on {$phone}." : ' Please contact support.');
+    }
+
+    /** Uploaded profile photo, or the placeholder when the customer has none. */
+    public function avatarUrl(): string
+    {
+        return asset($this->avatar ?: 'assets/frontend/images/lorent/avatar.svg');
     }
 
     public function orders(): HasMany

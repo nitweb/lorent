@@ -17,7 +17,7 @@ class DashboardService
         'delivered' => '#0A8F6B',
         'shipped' => '#7C3AED',
         'processing' => '#2563EB',
-        'pending' => '#F5A800',
+        'pending' => '#B8925A',
         'cancelled' => '#DC2626',
         'out_for_delivery' => '#0EA5E9',
         'returned' => '#64748B',
