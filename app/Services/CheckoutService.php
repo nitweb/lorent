@@ -70,11 +70,7 @@ class CheckoutService
     {
         $book = Address::query()->where('user_id', $userId);
 
-        $known = (clone $book)
-            ->where('district', $data['district'])
-            ->where('area', $data['area'])
-            ->where('address', $data['address'])
-            ->exists();
+        $known = (clone $book)->where('address', $data['address'])->exists();
 
         if ($known || (clone $book)->count() >= Address::LIMIT) {
             return;
@@ -85,8 +81,8 @@ class CheckoutService
             'label' => 'Home',
             'name' => $data['name'],
             'phone' => $data['phone'],
-            'district' => $data['district'],
-            'area' => $data['area'],
+            'district' => '',
+            'area' => '',
             'address' => $data['address'],
             'is_default' => ! (clone $book)->exists(),
         ]);
@@ -96,17 +92,6 @@ class CheckoutService
     public static function districts(): array
     {
         return array_merge(...array_values(config('locations.divisions')));
-    }
-
-    public static function divisionOf(string $district): ?string
-    {
-        foreach (config('locations.divisions') as $division => $districts) {
-            if (in_array($district, $districts, true)) {
-                return $division;
-            }
-        }
-
-        return null;
     }
 
     public static function zoneOf(string $district): string
@@ -137,7 +122,7 @@ class CheckoutService
     }
 
     /**
-     * @param  array{name: string, phone: string, email: string, district: string, area: string, address: string, note?: string|null}  $data
+     * @param  array{name: string, phone: string, email: string, zone: string, address: string, note?: string|null}  $data
      *
      * @throws DomainException with a message that is safe to show to the customer
      */
@@ -170,9 +155,9 @@ class CheckoutService
             throw new DomainException(implode(' ', $notices).' Please review your order.');
         }
 
-        $zone = self::zoneOf($data['district']);
+        $zone = $data['zone'];
 
-        // The cart's zone follows the district, so the delivery fee below is the one for this address.
+        // The delivery fee below is worked out on the server for the chosen area.
         $this->cart->setZone($zone);
         $summary = $this->cart->summary();
 
@@ -204,9 +189,9 @@ class CheckoutService
                 'name' => $data['name'],
                 'phone' => $data['phone'],
                 'email' => $data['email'],
-                'division' => self::divisionOf($data['district']) ?? '',
-                'district' => $data['district'],
-                'area' => $data['area'],
+                'division' => '',
+                'district' => '',
+                'area' => '',
                 'address' => $data['address'],
                 'note' => $data['note'] ?? null,
                 'zone' => $zone,

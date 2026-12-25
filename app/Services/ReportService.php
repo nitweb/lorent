@@ -317,8 +317,8 @@ class ReportService
     public function districts(array $period, int $limit = 8): Collection
     {
         return $this->salesQuery($period)
-            ->selectRaw('district, COUNT(*) as orders, COALESCE(SUM(total),0) as revenue')
-            ->groupBy('district')
+            ->selectRaw("COALESCE(NULLIF(district, ''), zone_label) as district, COUNT(*) as orders, COALESCE(SUM(total),0) as revenue")
+            ->groupByRaw("COALESCE(NULLIF(district, ''), zone_label)")
             ->orderByDesc('revenue')
             ->limit($limit)
             ->get();

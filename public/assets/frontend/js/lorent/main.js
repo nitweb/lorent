@@ -85,7 +85,7 @@
     if (!side) {
       side = document.createElement("a"); side.id = "side"; side.className = "float-bag"; side.href = CART.page || "#";
       document.body.appendChild(side);
-      side.addEventListener("click", function (e) { if (bagEl && !document.body.hasAttribute("data-cart-page")) { e.preventDefault(); open(bagEl, true); } });
+      side.addEventListener("click", function (e) { if (bagEl) { e.preventDefault(); open(bagEl, true); } });
     }
     side.hidden = false;
     side.innerHTML = '<span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>' + n + (n === 1 ? " Item" : " Items") + "</span><b>" + money(state.subtotal) + "</b>";
@@ -211,15 +211,60 @@
   }
   window.LorentCart.step = step;
 
+  /* product card: add straight to the bag, asking for the option first when there is more than one */
+  function quickAdd(productId, variantId, buy) {
+    act(CART.add, "POST", { product_id: productId, variant_id: variantId, quantity: 1 }).then(function (res) {
+      if (res.ok === false) return;
+      if (buy) location.href = CART.checkout; else open(bagEl, true);
+    });
+  }
+  function closePick() { $$(".qpick").forEach(function (p) { p.remove(); }); }
+  function quickPick(btn) {
+    var card = btn.closest(".p-card"), id = +btn.getAttribute("data-quick-pick"), buy = btn.hasAttribute("data-buy"), list = [];
+    try { list = JSON.parse(card.getAttribute("data-variants")) || []; } catch (e) {}
+    closePick();
+    if (!list.length) { toast("Sorry, this item is out of stock.", true); return; }
+    if (list.length === 1) { quickAdd(id, list[0].id, buy); return; }
+    var panel = document.createElement("div");
+    panel.className = "qpick";
+    panel.innerHTML = '<div class="qpick__head"><span>Select option</span><button type="button" data-pick-close aria-label="Close">&times;</button></div><div class="qpick__list">' +
+      list.map(function (v) { return '<button type="button" data-pick="' + v.id + '" data-product="' + id + '"' + (buy ? " data-buy" : "") + ">" + esc(v.label) + "</button>"; }).join("") + "</div>";
+    $(".p-card__img", card).appendChild(panel);
+  }
+
+  /* navigator.clipboard only exists on https, so fall back to a hidden textarea */
+  function copyText(btn) {
+    var text = btn.getAttribute("data-copy");
+    function done() {
+      var label = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", label);
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = label; }, 2000);
+    }
+    function fallback() {
+      var area = document.createElement("textarea"), ok = false;
+      area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.appendChild(area); area.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      area.remove();
+      if (ok) done(); else toast("Could not copy. Please copy it by hand.", true);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
   document.addEventListener("click", function (e) {
     var t;
     if ((t = e.target.closest("[data-quick-bag]"))) {
       e.preventDefault();
-      var buy = t.hasAttribute("data-buy");
-      act(CART.add, "POST", { product_id: +t.getAttribute("data-quick-bag"), quantity: 1 }).then(function (res) {
-        if (res.ok === false) return;
-        if (buy) location.href = CART.checkout; else open(bagEl, true);
-      });
+      quickAdd(+t.getAttribute("data-quick-bag"), null, t.hasAttribute("data-buy"));
+    } else if ((t = e.target.closest("[data-quick-pick]"))) {
+      e.preventDefault(); quickPick(t);
+    } else if ((t = e.target.closest("[data-pick]"))) {
+      e.preventDefault(); closePick();
+      quickAdd(+t.getAttribute("data-product"), +t.getAttribute("data-pick"), t.hasAttribute("data-buy"));
+    } else if ((t = e.target.closest("[data-pick-close]"))) {
+      e.preventDefault(); closePick();
     } else if ((t = e.target.closest("#add-main,[data-sticky-add]"))) {
       e.preventDefault(); pdpAdd(false);
     } else if ((t = e.target.closest("#buy-now"))) {
@@ -231,7 +276,7 @@
     } else if ((t = e.target.closest("[data-bag-remove]"))) {
       window.LorentCart.remove(t.getAttribute("data-bag-remove"));
     } else if ((t = e.target.closest("[data-copy]"))) {
-      try { navigator.clipboard.writeText(t.getAttribute("data-copy")); toast("Copied"); } catch (err) {}
+      copyText(t);
     }
   });
   paintPdp();

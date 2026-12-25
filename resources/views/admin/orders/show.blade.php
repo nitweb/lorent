@@ -185,7 +185,7 @@
             <section class="card">
                 <div class="card-h"><h3>Shipping address</h3></div>
                 <div class="card-b">
-                    <p class="flex gap-3"><svg class="ic text-primary"><use href="#i-pin" /></svg><span>{{ $order->address }}<br>{{ $order->area }}, {{ $order->district }}<br>{{ $order->division }}, Bangladesh</span></p>
+                    <p class="flex gap-3"><svg class="ic text-primary"><use href="#i-pin" /></svg><span>{{ $order->address }}<br>{{ $order->location }}<br>{{ $order->division }}, Bangladesh</span></p>
                     @if ($order->note)
                         <p class="text-sm text-ink/60 mt-4"><b>Customer note:</b> {{ $order->note }}</p>
                     @endif

@@ -39,7 +39,7 @@ class CheckoutController extends Controller
         }
 
         try {
-            $order = $this->checkout->place($request->safe()->only(['name', 'phone', 'email', 'district', 'area', 'address', 'note']));
+            $order = $this->checkout->place($request->safe()->only(['name', 'phone', 'email', 'zone', 'address', 'note']));
         } catch (DomainException $e) {
             return back()->withInput()->withErrors(['cart' => $e->getMessage()]);
         }

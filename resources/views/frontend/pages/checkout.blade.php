@@ -31,7 +31,7 @@
                             <select id="saved" data-saved>
                                 <option value="">Enter a new address</option>
                                 @foreach ($addresses as $address)
-                                    <option value="{{ $address->id }}" data-name="{{ $address->name }}" data-phone="{{ $address->phone }}" data-district="{{ $address->district }}" data-area="{{ $address->area }}" data-address="{{ $address->address }}">{{ $address->label ?: $address->district }}: {{ \Illuminate\Support\Str::limit($address->address, 40) }}</option>
+                                    <option value="{{ $address->id }}" data-name="{{ $address->name }}" data-phone="{{ $address->phone }}" data-zone="{{ $address->district ? \App\Services\CheckoutService::zoneOf($address->district) : '' }}" data-address="{{ $address->address }}">{{ $address->label ?: ($address->district ?: $address->name) }}: {{ \Illuminate\Support\Str::limit($address->address, 40) }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -40,8 +40,6 @@
                         <div class="co-field half"><label for="name">Full name <span>*</span></label><input id="name" name="name" value="{{ $field('name', $first?->name ?? $user?->name) }}" autocomplete="name" placeholder="e.g. Rahim Uddin" required></div>
                         <div class="co-field half"><label for="phone">Mobile number <span>*</span></label><input id="phone" name="phone" type="tel" inputmode="numeric" value="{{ $field('phone', $first?->phone ?? $user?->phone) }}" autocomplete="tel" placeholder="01XXXXXXXXX" required></div>
                         <div class="co-field"><label for="email">Email address <span>*</span></label><input id="email" name="email" type="email" value="{{ $field('email', $user?->email) }}" autocomplete="email" placeholder="you@example.com" required></div>
-                        <div class="co-field combo"><label for="district">District <span>*</span></label><input id="district" name="district" value="{{ $field('district', $first?->district) }}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="districtList" autocomplete="off" placeholder="Search or select district" required><ul class="combo__list" id="districtList" role="listbox" hidden></ul></div>
-                        <div class="co-field combo"><label for="area">Area / Thana <span>*</span></label><input id="area" name="area_txt" value="{{ $field('area_txt', $field('area', $first?->area)) }}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="areaList" autocomplete="off" placeholder="Select district first" required><ul class="combo__list" id="areaList" role="listbox" hidden></ul></div>
                         <div class="co-field"><label for="address">Full address <span>*</span></label><textarea id="address" name="address" placeholder="House, road, block, landmark" required>{{ $field('address', $first?->address) }}</textarea></div>
                         <div class="co-field"><label for="note">Order note <small>(optional)</small></label><textarea id="note" name="note" placeholder="Anything we should know, for example delivery time or gift wrap">{{ $field('note') }}</textarea></div>
                         <p class="co-note" data-co-note aria-live="polite"></p>
@@ -49,6 +47,7 @@
                 </section>
                 <section class="co-card">
                     <h2 class="co-title">Payment method</h2>
+                    <input type="hidden" name="pay" value="cod">
                     <div class="co-pay"><i>COD</i><span><b>Cash on delivery</b><small>Pay in cash when your order arrives</small></span></div>
                     <p class="co-note">Pay <b data-co="total"></b> in cash to our delivery person. Please keep the exact amount ready.</p>
                 </section>
@@ -56,6 +55,12 @@
             <aside class="co-card co-sum">
                 <div class="co-head"><h2>Your order</h2><a href="{{ route('cart.index') }}">Edit cart</a></div>
                 <div data-co-mini></div>
+                <fieldset>
+                    <legend>Delivery area</legend>
+                    @foreach ($cartSummary['zones'] as $zone)
+                        <label class="co-zone"><input type="radio" name="zone" value="{{ $zone['key'] }}" @checked(old('zone', $cartSummary['shipping']['zone']) === $zone['key'])><span><b>{{ $zone['label'] }}</b>@if ($zone['time'])<small>Arrives in {{ $zone['time'] }}</small>@endif</span><em>৳{{ number_format($zone['fee']) }}</em></label>
+                    @endforeach
+                </fieldset>
                 <div class="co-coupon">
                     <label for="coupon">Coupon code</label>
                     <div><input id="coupon" placeholder="ENTER COUPON CODE" autocomplete="off"><button type="button" id="applyCoupon">Apply</button></div>
@@ -76,6 +81,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/frontend/js/lorent/bd-geo.js') }}?v=4" defer></script>
-    <script src="{{ asset('assets/frontend/js/lorent/checkout.js') }}?v=4" defer></script>
+    <script src="{{ asset('assets/frontend/js/lorent/checkout.js') }}?v=5" defer></script>
 @endpush

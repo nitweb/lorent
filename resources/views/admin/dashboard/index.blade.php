@@ -168,7 +168,7 @@
                                     </td>
                                     <td>
                                         <p class="font-semibold">{{ $order->name }}</p>
-                                        <p class="text-xs text-ink/50">{{ $order->district }}</p>
+                                        <p class="text-xs text-ink/50">{{ $order->district ?: $order->zone_label }}</p>
                                     </td>
                                     <td class="font-bold">৳{{ number_format($order->total) }}</td>
                                     <td><span class="badge {{ $orderBadges[$order->status] ?? 'b-muted' }}">{{ $order->status_label }}</span></td>

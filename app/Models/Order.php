@@ -91,11 +91,17 @@ class Order extends Model
 
     public function getFullAddressAttribute(): string
     {
-        return $this->address.', '.$this->area.', '.$this->district;
+        return implode(', ', array_filter([$this->address, $this->location]));
     }
 
     public function isFinal(): bool
     {
         return in_array($this->status, self::FINAL_STATUSES, true);
+    }
+
+    /** Area and district, or the delivery zone for orders placed without them. */
+    public function getLocationAttribute(): string
+    {
+        return implode(', ', array_filter([$this->area, $this->district])) ?: (string) $this->zone_label;
     }
 }

@@ -25,6 +25,6 @@ class Address extends Model
 
     public function getFullAddressAttribute(): string
     {
-        return $this->address.', '.$this->area.', '.$this->district;
+        return implode(', ', array_filter([$this->address, $this->area, $this->district]));
     }
 }

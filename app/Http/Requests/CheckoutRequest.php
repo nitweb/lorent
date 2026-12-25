@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\User;
-use App\Services\CheckoutService;
+use App\Services\CartService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -20,8 +20,6 @@ class CheckoutRequest extends FormRequest
             'phone' => User::normalizePhone($this->input('phone')),
             'name' => trim((string) $this->input('name')),
             'email' => trim((string) $this->input('email')),
-            'district' => trim((string) $this->input('district')),
-            'area' => trim((string) $this->input('area_txt', $this->input('area'))),
         ]);
     }
 
@@ -34,8 +32,7 @@ class CheckoutRequest extends FormRequest
             'name' => ['required', 'string', 'max:100'],
             'phone' => ['required', 'regex:/^01[3-9][0-9]{8}$/'],
             'email' => ['required', 'email', 'max:150'],
-            'district' => ['required', Rule::in(CheckoutService::districts())],
-            'area' => ['required', 'string', 'max:120'],
+            'zone' => ['required', Rule::in(array_keys(app(CartService::class)->zones()))],
             'address' => ['required', 'string', 'max:500'],
             'note' => ['nullable', 'string', 'max:500'],
             'pay' => ['required', Rule::in(['cod'])],
@@ -50,8 +47,8 @@ class CheckoutRequest extends FormRequest
     {
         return [
             'phone.regex' => 'Enter a valid mobile number, like 01XXXXXXXXX.',
-            'district.in' => 'Please select a district from the list.',
-            'area.required' => 'Please enter your area or thana.',
+            'zone.required' => 'Please choose your delivery area.',
+            'zone.in' => 'Please choose your delivery area.',
             'terms.accepted' => 'Please accept the terms to place your order.',
         ];
     }

@@ -5,10 +5,9 @@
     $money = fn ($n) => '৳'.number_format((float) $n, 2);
     $store = Setting::get('store_name') ?: config('app.name');
     $logo = Setting::get('logo_header') ? asset(Setting::get('logo_header')) : null;
-    $hexOr = fn ($v, $d) => preg_match('/^#[0-9a-fA-F]{6}$/', (string) $v) ? $v : $d;
-    $accent = $hexOr(Setting::get('color_primary'), '#0B3A8C');
-    $gold = $hexOr(Setting::get('color_accent'), '#F5A800');
-    $inkColor = $hexOr(Setting::get('color_text'), '#1a2238');
+    $accent = '#10231c';
+    $gold = '#b8925a';
+    $inkColor = '#0d1512';
     $stacks = [
         'Plus Jakarta Sans' => "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Bengali', sans-serif",
         'Inter' => "'Inter', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Bengali', sans-serif",
@@ -22,7 +21,7 @@
         return sprintf('#%02x%02x%02x', ...array_map(fn ($x, $y) => (int) round($x + ($y - $x) * $amount), $a, $b));
     };
     $accentDark = $mixHex($accent, '#000000', 0.22);
-    $accentLight = $mixHex($accent, '#ffffff', 0.30);
+    $accentLight = $mixHex($accent, '#ffffff', 0.10);
     $accentTint = $mixHex($accent, '#ffffff', 0.90);
     $trackUrl = route('track.show', ['order' => $order->number]);
     $qr = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data='.urlencode($trackUrl);
@@ -41,14 +40,14 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700|plus-jakarta-sans:600,700,800&display=swap" rel="stylesheet">
     <style>
-        :root { --accent: {{ $accent }}; --accent-dark: {{ $accentDark }}; --accent-light: {{ $accentLight }}; --accent-tint: {{ $accentTint }}; --gold: {{ $gold }}; --ink: {{ $inkColor }}; --muted: #6b7388; --line: #e6eaf3; --soft: #f5f7fc; --display: {!! $fontHeading !!}; --body: {!! $fontBody !!}; }
+        :root { --accent: {{ $accent }}; --accent-dark: {{ $accentDark }}; --accent-light: {{ $accentLight }}; --accent-tint: {{ $accentTint }}; --gold: {{ $gold }}; --ink: {{ $inkColor }}; --muted: #69716d; --line: #dde0dc; --soft: #f3f4f2; --display: {!! $fontHeading !!}; --body: {!! $fontBody !!}; }
         * { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; }
-        body { font-family: var(--body); color: var(--ink); background: #e9edf5; font-size: 13px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { font-family: var(--body); color: var(--ink); background: #f3f4f2; font-size: 13px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .toolbar { max-width: 794px; margin: 18px auto 0; display: flex; justify-content: flex-end; gap: 10px; padding: 0 8px; }
         .toolbar button, .toolbar a { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
         .toolbar .primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); border-color: transparent; color: #fff; }
-        .sheet { position: relative; width: 794px; max-width: 100%; min-height: 1000px; margin: 14px auto 28px; background: #fff; border-radius: 22px; box-shadow: 0 18px 50px -16px rgba(20, 30, 70, .3); overflow: hidden; }
+        .sheet { position: relative; width: 794px; max-width: 100%; min-height: 1000px; margin: 14px auto 28px; background: #fff; border-radius: 22px; box-shadow: 0 18px 50px -16px rgba(16, 35, 28, .3); overflow: hidden; }
         .hero { position: relative; padding: 38px 48px 74px; color: #fff; background: linear-gradient(125deg, var(--accent-dark) 0%, var(--accent) 55%, var(--accent-light) 100%); overflow: hidden; }
         .hero::before { content: ""; position: absolute; width: 320px; height: 320px; right: -90px; top: -150px; border-radius: 50%; background: rgba(255, 255, 255, .10); }
         .hero::after { content: ""; position: absolute; width: 200px; height: 200px; left: 38%; bottom: -130px; border-radius: 50%; background: var(--gold); opacity: .28; }
@@ -62,8 +61,8 @@
         .doc .no { display: inline-block; margin-top: 10px; padding: 5px 14px; border-radius: 999px; background: var(--gold); color: #1a1a1a; font-weight: 800; font-size: 12.5px; letter-spacing: .04em; }
         .pill { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
         .pill.paid { background: #dcf5e8; color: #0f7a46; }
-        .pill.unpaid { background: #fff0d1; color: #9a5b00; }
-        .meta { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: -40px 48px 0; background: #fff; border-radius: 16px; box-shadow: 0 12px 30px -14px rgba(20, 30, 70, .35); border: 1px solid var(--line); }
+        .pill.unpaid { background: #f4ecde; color: #7d5f30; }
+        .meta { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: -40px 48px 0; background: #fff; border-radius: 16px; box-shadow: 0 12px 30px -14px rgba(16, 35, 28, .35); border: 1px solid var(--line); }
         .meta div { padding: 14px 18px; border-right: 1px solid var(--line); }
         .meta div:last-child { border-right: 0; }
         .meta small { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
@@ -81,7 +80,7 @@
         table.items thead th:last-child { border-radius: 0 10px 10px 0; }
         table.items th.r, table.items td.r { text-align: right; }
         table.items td { padding: 13px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-        table.items tbody tr:nth-child(even) td { background: #fafbfe; }
+        table.items tbody tr:nth-child(even) td { background: #fafaf8; }
         table.items tr { page-break-inside: avoid; }
         .idx { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 8px; background: var(--accent-tint); color: var(--accent); font-weight: 800; font-size: 11px; }
         .item-name { font-weight: 700; }
@@ -95,7 +94,7 @@
         .totals .grand { margin-top: 8px; padding-top: 12px; border-top: 2px dashed var(--line); font-size: 17px; font-weight: 800; font-family: var(--display); }
         .totals .grand span:first-child { color: var(--ink); }
         .totals .grand span:last-child { color: var(--accent); }
-        .due { display: flex; justify-content: space-between; margin-top: 10px; padding: 12px 16px; border-radius: 14px; font-weight: 800; font-family: var(--display); background: {{ $paid ? '#dcf5e8' : '#fff0d1' }}; color: {{ $paid ? '#0f7a46' : '#9a5b00' }}; }
+        .due { display: flex; justify-content: space-between; margin-top: 10px; padding: 12px 16px; border-radius: 14px; font-weight: 800; font-family: var(--display); background: {{ $paid ? '#dcf5e8' : '#f4ecde' }}; color: {{ $paid ? '#0f7a46' : '#7d5f30' }}; }
         footer.foot { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--muted); font-size: 11.5px; }
         footer.foot .thanks { color: var(--ink); font-weight: 800; font-size: 14px; font-family: var(--display); margin-bottom: 2px; }
         .qr { display: flex; align-items: center; gap: 12px; text-align: right; }
@@ -191,8 +190,8 @@
                 <div class="card">
                     <h3>Ship to</h3>
                     <p>{{ $order->address }}</p>
-                    <p>{{ $order->area }}, {{ $order->district }}</p>
-                    <p>{{ $order->division }}, Bangladesh</p>
+                    <p>{{ $order->location }}</p>
+                    <p>{{ implode(', ', array_filter([$order->division, 'Bangladesh'])) }}</p>
                 </div>
                 <div class="card">
                     <h3>Order details</h3>

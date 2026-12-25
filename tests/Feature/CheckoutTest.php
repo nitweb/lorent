@@ -29,8 +29,7 @@ function checkoutDetails(array $overrides = []): array
         'name' => 'Rahim Uddin',
         'phone' => '01711223344',
         'email' => 'rahim@example.com',
-        'district' => 'Dhaka',
-        'area_txt' => 'Dhanmondi',
+        'zone' => 'inside_dhaka',
         'address' => 'House 12, Road 5',
         'pay' => 'cod',
         'terms' => '1',
@@ -69,16 +68,15 @@ it('places a cash on delivery order for a guest and empties the cart', function 
     $this->get(route('checkout.success', $order->number))->assertOk()->assertSee($order->number);
 });
 
-it('works out the delivery fee from the district, not from the browser', function () {
+it('works out the delivery fee from the delivery area, not from the browser', function () {
     fillCart($this, checkoutProduct());
 
-    $this->post(route('checkout.store'), checkoutDetails(['district' => 'Sylhet', 'area_txt' => 'Sylhet Sadar', 'total' => 1]))
+    $this->post(route('checkout.store'), checkoutDetails(['zone' => 'outside_dhaka', 'total' => 1]))
         ->assertRedirect();
 
     $order = Order::firstOrFail();
 
     expect($order->zone)->toBe('outside_dhaka')
-        ->and($order->division)->toBe('Sylhet')
         ->and($order->delivery_fee)->toBe(130.0)
         ->and($order->total)->toBe(1130.0);
 });
@@ -114,8 +112,8 @@ it('refuses to sell more than is left in stock', function () {
 it('validates the delivery details', function () {
     fillCart($this, checkoutProduct());
 
-    $this->post(route('checkout.store'), checkoutDetails(['phone' => '12345', 'district' => 'Atlantis', 'terms' => null]))
-        ->assertSessionHasErrors(['phone', 'district', 'terms']);
+    $this->post(route('checkout.store'), checkoutDetails(['phone' => '12345', 'zone' => 'atlantis', 'terms' => null]))
+        ->assertSessionHasErrors(['phone', 'zone', 'terms']);
 
     expect(Order::count())->toBe(0);
 });
@@ -273,7 +271,7 @@ it('keeps the delivery address in the address book of the customer', function ()
 
     expect($user->addresses)->toHaveCount(1)
         ->and($user->addresses->first()->is_default)->toBeTrue()
-        ->and($user->addresses->first()->district)->toBe('Dhaka');
+        ->and($user->addresses->first()->address)->not->toBeEmpty();
 
     fillCart($this, checkoutProduct());
     $this->post(route('checkout.store'), checkoutDetails());
